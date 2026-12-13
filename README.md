@@ -1,4 +1,4 @@
-# ATM / Banking Simulation System - Level 3 (Advanced)
+# ATM / Banking Simulation System (Python)
 
 ## 1. Project Description
 
@@ -15,7 +15,13 @@ To combine `while` loops with classes, file handling, exception handling, hashin
 - Documentation: Markdown
 - Version Control: GitHub
 
-## 4. Key Features
+## 4. Requirements
+
+- Python 3.6 or above
+- No external libraries needed (only built-in modules)
+- A terminal, VS Code, IDLE, or any Python environment that allows typing input
+
+## 5. Key Features
 
 **Accounts**
 - Multiple accounts with unique account numbers
@@ -49,7 +55,7 @@ To combine `while` loops with classes, file handling, exception handling, hashin
 - Class-based design
 - Friendly message when input is not available (EOFError)
 
-## 5. How to Run
+## 6. How to Run
 
 ```
 python atm_system.py
@@ -62,9 +68,11 @@ python atm_system.py
 | 1000000001 | Vivek Kumar | 1234 | Rs. 10,000 |
 | 1000000002 | Rahul Sharma | 4321 | Rs. 5,000 |
 
+These accounts are for testing only.
+
 The file `atm_data.json` is created automatically after the first transaction. To reset everything, delete that file.
 
-## 6. Bank Rules (can be changed at the top of the code)
+## 7. Bank Rules (can be changed at the top of the code)
 
 | Rule | Value |
 |---|---|
@@ -76,7 +84,7 @@ The file `atm_data.json` is created automatically after the first transaction. T
 | Withdrawal per day | Rs. 50,000 |
 | Transfer per transaction | Rs. 50,000 |
 
-## 7. Project Structure
+## 8. Project Structure
 
 | Method | Description |
 |---|---|
@@ -95,10 +103,10 @@ The file `atm_data.json` is created automatically after the first transaction. T
 
 - `atm_system.py` – Complete program.
 - `README.md` – Project documentation.
-- `atm_data.json` – Created automatically (do not upload to GitHub).
-- `statement_<account>.txt` – Created only if you save a statement (do not upload).
+- `atm_data.json` – Created automatically when the program runs (stores all account data).
+- `statement_<account>.txt` – Created only if you save a statement.
 
-## 8. Output (sample run)
+## 9. Output (sample run)
 
 ### Login and Withdraw
 
@@ -224,7 +232,7 @@ Set a new 4-digit PIN: 2468
 Account unblocked and PIN reset. Please login again.
 ```
 
-## 9. Concepts Used
+## 10. Concepts Used
 
 - while Loop (menus, login attempts, validation, statement printing)
 - Classes, objects, `self`, `@staticmethod`
@@ -236,7 +244,26 @@ Account unblocked and PIN reset. Please login again.
 - String formatting (f-strings, alignment, thousands separator)
 - Constants and business rules
 
-## 10. Future Improvements
+## 11. Advantages
+
+- Supports multiple accounts with unique account numbers.
+- PINs are stored as salted hashes, not as plain text.
+- Follows real banking rules: minimum balance, daily limit, and per-transaction limit.
+- Every transaction has a unique ID, and full statements can be saved to a file.
+- Data is saved, so balances remain after the program is closed.
+- Input validation prevents invalid values and crashes.
+- Needs only Python, no extra installation.
+
+## 12. Limitations
+
+- It is a learning simulation, not a real banking system.
+- Data is stored in a JSON file, not in a database.
+- Not safe for many users at the same time, because there is no file locking.
+- A 4-digit PIN has only 10,000 combinations, so a hashed PIN can be cracked quickly if someone gets the data file.
+- The data file can be edited by anyone who has access to it.
+- Console based only, with no graphical interface and no admin panel.
+
+## 13. Future Improvements
 
 - Add an admin login to view all accounts
 - Interest calculation for savings accounts
@@ -245,16 +272,12 @@ Account unblocked and PIN reset. Please login again.
 - GUI version using Tkinter
 - Store data in a MySQL database (connect with your SQL project)
 
-## 11. Note for GitHub
-
-Create a file named `.gitignore` in the repo and write these lines inside it, so test data is not uploaded:
-
-```
-atm_data.json
-statement_*.txt
-__pycache__/
-```
-
-## 12. Author
+## 14. Author
 
 **Name:** Vivek Kumar | **Level:** Advanced | **Technology:** Python
+
+## 15. Conclusion
+
+This project helped me understand how the `while` loop can power a complete application. I combined menus, validation, classes, file handling, and hashing to build a banking simulation with real-world rules.
+
+It strengthened my Python fundamentals and is a step towards connecting Python with a database like MySQL in the future.
